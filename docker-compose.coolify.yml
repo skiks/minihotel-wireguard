@@ -1,0 +1,22 @@
+services:
+  wireguard:
+    build:
+      context: https://github.com/skiks/minihotel-wireguard.git#master
+    container_name: minihotel-wireguard
+    cap_add:
+      - NET_ADMIN
+    environment:
+      WG_SERVER_PRIVATE_KEY: ${WG_SERVER_PRIVATE_KEY}
+      WG_CLIENT_PUBLIC_KEY: ${WG_CLIENT_PUBLIC_KEY}
+      WG_CLIENT_PSK: ${WG_CLIENT_PSK}
+      WG_PORT: ${WG_PORT:-51820}
+      WG_SUBNET: ${WG_SUBNET:-10.13.13.0/24}
+      SOCKS5_USER: ${SOCKS5_USER:-minihotel}
+      SOCKS5_PASSWORD: ${SOCKS5_PASSWORD}
+      TZ: Asia/Makassar
+    ports:
+      - "51820:51820/udp"
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+      - net.ipv4.ip_forward=1
+    restart: unless-stopped
