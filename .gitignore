@@ -1,0 +1,5 @@
+*.key
+*.env
+wg0.conf
+*-local-test.conf
+Dockerfile.minimal
